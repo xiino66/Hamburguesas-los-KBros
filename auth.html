@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso | Hamburguesas los K-Bros</title>
+
+  <!-- FUENTES -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ESTILOS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="auth-body">
+
+<main class="auth-page">
+
+  <!-- LADO IZQUIERDO -->
+  <section class="auth-brand">
+    <div class="auth-brand-content">
+      <span class="auth-chip">🍔 Bienvenido 🍔</span>
+      <h1>Hamburguesas los K-Bros</h1>
+      <p>
+        Inicia sesión o crea tu cuenta para entrar a la tienda, agregar productos al carrito
+        y completar tu compra desde cualquier dispositivo.
+      </p>
+    </div>
+  </section>
+
+  <!-- PANEL -->
+  <section class="auth-panel">
+    <div class="auth-card">
+
+      <!-- TABS -->
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" type="button" onclick="mostrarLogin()">Iniciar sesión</button>
+        <button id="tabRegistro" class="auth-tab" type="button" onclick="mostrarRegistro()">Registrarse</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="loginBox">
+        <h2>Acceso</h2>
+        <p class="auth-sub">Ingresa con tu usuario o correo y contraseña.</p>
+
+        <form onsubmit="event.preventDefault(); iniciarSesion();">
+          
+          <label for="login-user">Usuario o Correo</label>
+          <input id="login-user" type="text" placeholder="usuario o correo@ejemplo.com" required>
+
+          <label for="login-pass">Contraseña</label>
+          <input id="login-pass" type="password" placeholder="Tu contraseña" required>
+
+          <button class="btn-primary" type="submit">Entrar</button>
+        </form>
+      </div>
+
+      <!-- REGISTRO -->
+      <div id="registroBox" class="hidden">
+        <h2>Crear cuenta</h2>
+        <p class="auth-sub">Regístrate para comprar en la tienda.</p>
+
+        <!-- IMPORTANTE: AHORA SÍ ENVÍA A PHP -->
+        <form onsubmit="event.preventDefault(); registrarUsuario();">
+
+          <label for="reg-user">Usuario</label>
+          <input name="user" id="reg-user" type="text" placeholder="Elige un usuario" required>
+
+          <label for="reg-email">Correo electrónico</label>
+          <input name="email" id="reg-email" type="email" placeholder="correo@ejemplo.com" required>
+
+          <label for="reg-pass">Contraseña</label>
+          <input name="pass" id="reg-pass" type="password" placeholder="Crea una contraseña" required>
+
+          <label for="reg-address">Dirección</label>
+          <input name="direccion" id="reg-address" type="text" placeholder="Ingresa tu dirección" required>
+
+          <label for="reg-phone">Teléfono</label>
+          <input 
+            name="telefono"
+            id="reg-phone"
+            type="text"
+            value="+56 9 "
+            maxlength="13"
+            required
+            oninput="formatearTelefono(this)"
+>
+
+          <button class="btn-primary" type="submit">Crear cuenta</button>
+        </form>
+      </div>
+
+      <!-- MENSAJES -->
+      <div id="authMsg" class="form-msg"></div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- JS -->
+<script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú | Hamburguesas los K-Bros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="menu-body">
+  <header class="topbar">
+    <div class="container topbar-wrap">
+      <a href="#" class="brand">🍔 Hamburguesas los K-Bros</a>
+
+      <nav class="top-actions" aria-label="Acciones principales">
+        <span class="user-badge">Hola, <strong id="usuarioActivo">usuario</strong></span>
+        <button class="btn-outline" type="button" onclick="abrirCarrito()">🛒 Carrito <span id="contador">0</span></button>
+        <button class="btn-danger-soft" type="button" onclick="cerrarSesion()">Cerrar sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero hero-banner">
+    <div class="container hero-banner-content">
+      <span class="hero-pill">Sabor + estilo en un solo lugar</span>
+      <h1>La tienda más rica de los K-Bros ya está lista para vender</h1>
+      <p>
+        Compra hamburguesas, papas, nuggets, bebidas y postres en una sola experiencia,
+        con carrito dinámico y pago validado.
+      </p>
+      <button class="btn-hero-banner" type="button" onclick="document.getElementById('productos').scrollIntoView({ behavior: 'smooth' })">
+        Ver productos
+      </button>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="productos" class="products-section">
+      <div class="section-head">
+        <h2>Nuestro menú</h2>
+        <p>Selecciona tus favoritos y agrégalos al carrito.</p>
+      </div>
+
+      <div class="products-grid">
+        <article class="product-card">
+          <img src="https://gourmet.iprospect.cl/wp-content/uploads/2024/05/BARROS-LUCO.jpg" alt="Barros Luco" loading="lazy">
+          <div class="product-info">
+            <span class="product-badge">Popular</span>
+            <h3>Barros Luco</h3>
+            <p>Pan suave, carne jugosa y queso derretido.</p>
+            <strong>$5.990</strong>
+            <button type="button" onclick="agregar('Barros Luco', 5990)">Agregar al carrito</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img src="https://www.lamanna.com.au/wp-content/uploads/2025/05/LaManna-double-cheeseburger-recipe.jpg" alt="Cheeseburger" loading="lazy">
+          <div class="product-info">
+            <span class="product-badge">Queso</span>
+            <h3>Cheeseburger</h3>
+            <p>Carne a la plancha, cheddar y salsa especial.</p>
+            <strong>$6.490</strong>
+            <button type="button" onclick="agregar('Cheeseburger', 6490)">Agregar al carrito</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img src="https://media.scoolinary.app/recipes/images/2024/06/bbq-chedar-burger.jpg" alt="Hamburguesa BBQ" loading="lazy">
+          <div class="product-info">
+            <span class="product-badge">BBQ</span>
+            <h3>Hamburguesa BBQ</h3>
+            <p>Carne, queso, cebolla crispy y salsa BBQ.</p>
+            <strong>$7.490</strong>
+            <button type="button" onclick="agregar('Hamburguesa BBQ', 7490)">Agregar al carrito</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img src="https://www.burgerfi.com/wp-content/uploads/2025/02/french_fries_in_box-1.webp" alt="Papas fritas" loading="lazy">
+          <div class="product-info">
+            <span class="product-badge">Crujiente</span>
+            <h3>Papas Fritas</h3>
+            <p>Doradas y perfectas para acompañar.</p>
+            <strong>$2.990</strong>
+            <button type="button" onclick="agregar('Papas Fritas', 2990)">Agregar al carrito</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img src="https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480/img/recipe/ras/Assets/9D900DB3-435D-4AE4-9375-B152D2813750/Derivates/199C60FC-C264-43A3-B822-88AA5E50E954.jpg" alt="Nuggets de pollo" loading="lazy">
+          <div class="product-info">
+            <span class="product-badge">Snack</span>
+            <h3>Nuggets de Pollo</h3>
+            <p>Bocados dorados y crujientes para compartir.</p>
+            <strong>$4.990</strong>
+            <button type="button" onclick="agregar('Nuggets de Pollo', 4990)">Agregar al carrito</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img src="https://www.abc.com.py/resizer/v2/QUHF2VJZHBGTHA3M67R2QQI6YM.jpg?auth=b7dd4b15f5c168c7f01031761d4600faa6fbaf0a49894821498d030467fcf2d1&width=770&smart=true" alt="Aros de cebolla" loading="lazy">
+          <div class="product-info">
+            <span class="product-badge">Extra</span>
+            <h3>Aros de Cebolla</h3>
+            <p>Crujientes por fuera, suaves por dentro.</p>
+            <strong>$3.990</strong>
+            <button type="button" onclick="agregar('Aros de Cebolla', 3990)">Agregar al carrito</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=1200&q=80" alt="Bebidas" loading="lazy">
+          <div class="product-info">
+            <span class="product-badge">Bebidas</span>
+            <h3>Bebidas</h3>
+            <p>Coca-Cola, Sprite, Fanta y versiones Zero.</p>
+            <strong>$1.990</strong>
+            <button type="button" onclick="abrirModalBebidas()">Elegir sabor</button>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <img src="https://static01.nyt.com/images/2017/09/10/magazine/10ondessert/10ondessert-master768.jpg?quality=75&auto=webp" alt="Sundae de Chocolate" loading="lazy">
+          <div class="product-info">
+            <span class="product-badge">Postre</span>
+            <h3>Sundae de Chocolate</h3>
+            <p>Helado suave con salsa de chocolate.</p>
+            <strong>$2.990</strong>
+            <button type="button" onclick="agregar('Sundae de Chocolate', 2990)">Agregar al carrito</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="cartOverlay" class="cart-overlay" onclick="cerrarCarrito()"></div>
+
+  <aside id="cartPanel" class="cart-panel" aria-label="Carrito de compras">
+    <div class="cart-header">
+      <h2>🛒 Tu carrito</h2>
+      <button class="btn-outline" type="button" onclick="cerrarCarrito()">Cerrar</button>
+    </div>
+
+    <div id="listaCarrito" class="cart-body"></div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="total">$0</strong>
+      </div>
+      <button class="btn-primary-full" type="button" onclick="abrirPago()">Pagar ahora</button>
+      <button class="btn-secondary-full" type="button" onclick="vaciarCarrito()">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <div id="modalPago" class="modal-bg">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Confirmar pago">
+      <div class="modal-header">
+        <h2>Confirmar pago</h2>
+        <button class="btn-outline" type="button" onclick="cerrarPago()">Cerrar</button>
+      </div>
+
+      <label for="card-number">Número de tarjeta</label>
+      <input id="card-number" type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatearTarjeta(this)">
+
+      <label for="card-name">Nombre del titular</label>
+      <input id="card-name" type="text" placeholder="Nombre y apellido" oninput="validarNombre(this)">
+
+      <div class="two-cols">
+        <div>
+          <label for="card-ex">Vencimiento</label>
+          <input id="card-ex" type="text" placeholder="MM/AA" maxlength="5" oninput="formatearFecha(this)">
+        </div>
+
+        <div>
+          <label for="card-cvv">CVV</label>
+          <input id="card-cvv" type="text" placeholder="123" maxlength="3" oninput="formatearCvv(this)">
+        </div>
+      </div>
+
+      <button class="btn-primary-full" type="button" onclick="pagar()">Confirmar pago</button>
+    </div>
+  </div>
+
+  <div id="modalBebidas" class="modal-bg">
+    <div class="modal-box modal-box-small" role="dialog" aria-modal="true" aria-label="Elegir bebida">
+      <div class="modal-header">
+        <h2>Elegir bebida</h2>
+        <button class="btn-outline" type="button" onclick="cerrarModalBebidas()">Cerrar</button>
+      </div>
+
+      <div class="bebidas-opciones">
+        <button class="bebida-opcion" type="button" onclick="seleccionarBebida('Coca-Cola', 1990)">Coca-Cola</button>
+        <button class="bebida-opcion" type="button" onclick="seleccionarBebida('Coca-Cola Zero', 1990)">Coca-Cola Zero</button>
+        <button class="bebida-opcion" type="button" onclick="seleccionarBebida('Sprite', 1990)">Sprite</button>
+        <button class="bebida-opcion" type="button" onclick="seleccionarBebida('Sprite Zero', 1990)">Sprite Zero</button>
+        <button class="bebida-opcion" type="button" onclick="seleccionarBebida('Fanta', 1990)">Fanta</button>
+        <button class="bebida-opcion" type="button" onclick="seleccionarBebida('Fanta Zero', 1990)">Fanta Zero</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast-box" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
